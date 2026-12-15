@@ -49,7 +49,6 @@ The dataset contains passenger information, including:
 - Pandas
 - NumPy
 - Matplotlib
-- Seaborn
 - Scikit-learn
 - Jupyter Notebook
 
