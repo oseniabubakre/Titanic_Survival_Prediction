@@ -77,7 +77,7 @@ Created additional features to capture potentially meaningful relationships in t
 
 | Engineered Feature | Description |
 |---|---|
-| AgeBucket | Categorized passengers into age groups |
+| AgeBracket | Categorized passengers into age groups |
 | RelativesOnboard | Combined siblings/spouses and parents/children aboard |
 | IsAlone | Identified passengers travelling alone |
 | Title | Extracted titles such as Mr, Mrs, Miss, and Master |
