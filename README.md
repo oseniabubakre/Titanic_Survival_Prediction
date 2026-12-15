@@ -86,33 +86,56 @@ These features were introduced to explore whether additional passenger character
 
 ## 6. Model Development and Comparison
 
-Developed and evaluated different classification algorithms, including:
+Two classification algorithms were implemented and evaluated to establish baseline performance and investigate their predictive capabilities:
 
 - Random Forest Classifier
 - Support Vector Classifier (SVC)
 
-### Baseline Model Performance
+### 6.1 Baseline Model Performance
 
-The initial models were evaluated using 10-fold cross-validation.
+The initial models were evaluated using 10-fold cross-validation to obtain a more reliable estimate of their generalization performance.
 
 | Model | Evaluation Method | Mean Accuracy |
 |---|---|---:|
-| Random Forest Classifier | 10-fold Cross-Validation | 81.38% |
-| Support Vector Classifier | 10-fold Cross-Validation | 82.49% |
+| Random Forest Classifier | 10-fold Cross-Validation | 80.81% |
+| Support Vector Classifier (SVC) | 10-fold Cross-Validation | 82.49% |
 
-The baseline SVC achieved a higher mean cross-validation accuracy than the Random Forest model by approximately 1.11 percentage points.
+The baseline SVC outperformed the Random Forest Classifier by approximately 1.68 percentage points, making it the better-performing model in the initial evaluation.
 
-### Hyperparameter Optimization
+### 6.2 Feature Engineering and Model Performance
 
-Applied `GridSearchCV` to systematically investigate different SVC hyperparameter combinations.
+Following the baseline evaluation, additional features were engineered from existing variables to capture potentially useful passenger characteristics.
 
-The search included:
+The engineered features included:
 
-- `C`: Regularization parameter.
-- `kernel`: Kernel function.
-- `degree`: Degree of the polynomial kernel.
+- `AgeBracket`
+- `RelativesOnboard`
+- `IsAlone`
+- `Title`
+- `Deck`
 
-The best parameter combination identified in the experiment was:
+Both models were subsequently evaluated to investigate the impact of these additional features on predictive performance.
+
+| Model | Before Feature Engineering | After Feature Engineering |
+|---|---:|---:|
+| Random Forest Classifier | 80.81% | 80.81% |
+| Support Vector Classifier (SVC) | 82.49% | 83.16% |
+
+The results showed that feature engineering improved the SVC's mean accuracy by 0.67 percentage points, while the Random Forest Classifier maintained the same mean accuracy.
+
+This highlighted how feature engineering can influence different learning algorithms in different ways.
+
+### 6.3 Hyperparameter Optimization Using GridSearchCV
+
+To further improve the SVC model, `GridSearchCV` was implemented to systematically explore different hyperparameter combinations and identify a promising configuration.
+
+The search investigated the following parameters:
+
+- **`C`:** Controls the regularization strength and the trade-off between model complexity and classification errors.
+- **`kernel`:** Specifies the kernel function used by the SVC to model relationships in the feature space.
+- **`degree`:** Determines the degree of the polynomial kernel when `kernel='poly'`.
+
+The best hyperparameter combination identified was:
 
 ```python
 {
@@ -122,7 +145,21 @@ The best parameter combination identified in the experiment was:
 }
 ```
 
-The final tuned model performance will be documented after completing the evaluation.
+### 6.4 Optimized Model Performance
+
+The optimized SVC achieved a best mean cross-validation accuracy of **83.61%** during the 5-fold GridSearchCV evaluation.
+
+The tuned model was subsequently evaluated using 10-fold cross-validation, obtaining:
+
+| Evaluation Metric | Result |
+|---|---:|
+| Best GridSearchCV Mean Accuracy (5-fold) | 83.61% |
+| Tuned SVC Mean Accuracy (10-fold) | 83.39% |
+| Standard Deviation (10-fold) | 3.68 percentage points |
+
+The results demonstrated a modest improvement over the feature-engineered baseline SVC, which achieved 83.16% mean accuracy.
+
+Overall, the experiments highlighted the importance of evaluating different algorithms, engineering meaningful features, and systematically optimizing model hyperparameters rather than relying solely on initial model configurations.
 
 ## 7. Model Evaluation
 
